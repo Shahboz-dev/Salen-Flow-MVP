@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lead Generator Request</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 2em;
+      max-width: 480px;
+      margin: auto;
+      background: #f7f9fc;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 0.5em;
+      color: #2b2d42;
+    }
+
+    .instruction-box {
+      background-color: #fff8dc;
+      border-left: 5px solid #f0ad4e;
+      padding: 1em;
+      margin-bottom: 2em;
+      font-size: 1.05em;
+      line-height: 1.6;
+      color: #5a3e00;
+      font-weight: 600;
+    }
+
+    .instruction-box a {
+      color: #d35400;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    form {
+      background: #fff;
+      padding: 2em;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    label {
+      font-weight: 500;
+      margin-bottom: 0.5em;
+      display: block;
+      color: #444;
+    }
+
+    input, select, button {
+      margin-top: 8px;
+      margin-bottom: 15px;
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1em;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      transition: border 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    button {
+      background-color: #007bff;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #price {
+      font-weight: bold;
+      font-size: 1.1em;
+      text-align: right;
+      margin-top: -10px;
+      color: #2b9348;
+    }
+  </style>
+</head>
+<body>
+  <h2>Get Qualified Leads</h2>
+
+  <div class="instruction-box">
+    ✅ Enter your business type, location, and number of leads (1–10 only).<br><br>
+    📄 Before submitting, <a href="https://docs.google.com/spreadsheets/d/1gDALAEBtg9ybLsK1gCD_CMty3ndtEgzwZfHQvfp2KAw/edit?usp=sharing" target="_blank">CLICK HERE</a> to make sure the file is empty.<br><br>
+    📥 After submitting the form, open the same link again — your leads will appear in the file instantly.
+  </div>
+
+  <form id="lead-form">
+    <label>Business Type</label>
+    <input type="text" name="business_type" placeholder="e.g. Coffee Shop" required>
+
+    <label>Location</label>
+    <input type="text" name="location" placeholder="e.g. Tashkent, Uzbekistan" required>
+
+    <label>Number of Leads</label>
+    <input type="number" name="num_leads" id="num_leads" min="1" max="10" step="1" placeholder="1 to 10" required>
+
+    <div id="price">Price: $0</div>
+
+    <button type="submit">Submit Request</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('lead-form');
+    const numInput = document.getElementById('num_leads');
+    const priceEl = document.getElementById('price');
+
+    numInput.addEventListener('input', () => {
+      const total = (parseInt(numInput.value) || 0) * 0.2;
+      priceEl.textContent = `Price: $${total.toFixed(2)}`;
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      await fetch("https://hook.eu2.make.com/7cklac8r49mebdr86ypdqo6qdug8vfql", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      alert("Submitted successfully! Open the file to see your leads.");
+      form.reset();
+      priceEl.textContent = "Price: $0.00";
+    });
+  </script>
+</body>
+</html>
